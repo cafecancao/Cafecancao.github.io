@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memorize com vídeo</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#1f6feb;color:#fff;padding:14px;text-align:center;font-size:18px}
+.wrap{max-width:720px;margin:0 auto;padding:12px}
+select{width:100%;padding:12px;font-size:16px;margin-bottom:12px}
+.video{position:relative;padding-bottom:56.25%;height:0;margin-bottom:12px;background:#000}
+.video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.aba{width:50%;padding:12px;font-size:16px;border:0;background:#d0d7de;color:#222}
+.on{background:#1f6feb;color:#fff}
+.card{background:#fff;border-radius:8px;padding:14px;margin-top:10px;line-height:1.4}
+.big{font-size:20px;text-align:center}
+.pt{color:#555;margin-top:6px}
+.btn{width:100%;padding:14px;font-size:17px;border:0;border-radius:8px;background:#1f6feb;color:#fff;margin-top:10px}
+.done{background:#2da44e;color:#fff;text-align:center;padding:20px;border-radius:8px;margin-top:10px;font-size:20px}
+.hide{display:none}
+small{display:block;text-align:center;color:#666;margin:16px 0}
+</style>
+</head>
+<body>
+<header>A história do café</header>
+<div class="wrap">
+<select id="lista" onchange="trocar()"></select>
+<div class="video"><iframe id="player" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<button id="t1" class="aba on" onclick="aba(1)">Transcrição</button><button id="t2" class="aba" onclick="aba(2)">Memorizar</button>
+<div id="p1"></div>
+<div id="p2" class="hide"></div>
+<small>Vídeo e texto em inglês: TED-Ed (YouTube)</small>
+</div>
+<script>
+var ID="xQ156y4TtJs";
+var PARTES=[
+{titulo:"Parte 1: As origens do café",inicio:0,fim:65,frases:[
+["One day around 850 CE, a goatherd named Kaldi observed that, after nibbling on some berries, his goats started acting abnormally.","Um dia, por volta de 850 d.C., um pastor de cabras chamado Kaldi observou que, depois de mordiscar algumas frutas, suas cabras começaram a agir de forma anormal."],
+["Kaldi tried them himself, and soon enough he was just as hyper.","Kaldi as experimentou ele mesmo e logo ficou hiperativo também."],
+["This was humanity’s first run-in with coffee – or so the story goes.","Este foi o primeiro encontro da humanidade com o café, ou assim diz a lenda."],
+["When exactly people began consuming coffee is unclear – but at some point before the 1400s, in what’s now Ethiopia, people began foraging for wild coffee in the forest undergrowth.","Quando exatamente as pessoas começaram a consumir café é incerto, mas em algum momento antes de 1400, no que hoje é a Etiópia, começou-se a procurar café silvestre na vegetação rasteira da floresta."],
+["The reason coffee plants are equipped with lots of caffeine might be because it makes them unattractive to herbivores or more attractive to pollinators.","A razão pela qual os cafeeiros têm muita cafeína pode ser porque isso os torna pouco atraentes para os herbívoros ou mais atraentes para os polinizadores."],
+["But either way, people caught on to coffee’s advantages and began making tea from its leaves; combining its berries with butter and salt for a sustaining snack;","De qualquer forma, as pessoas perceberam as vantagens do café e começaram a fazer chá com suas folhas; combinando suas frutas com manteiga e sal para um lanche sustancioso;"],
+["and drying, roasting, and simmering its cherries into an energizing elixir.","e secando, torrando e fervendo suas cerejas em um elixir energizante."]
+]},
+{titulo:"Parte 2: Chegada ao Oriente Médio",inicio:65,fim:153,frases:[
+["Coffee rode trade routes into the Middle East, and its widespread popularity began brewing in earnest in the 1450s.","O café percorreu rotas comerciais até o Oriente Médio e sua popularidade começou a crescer de verdade na década de 1450."],
+["Upon returning from a visit to Ethiopia, a Sufi leader recommended that worshippers in Yemen use coffee during ritual chants and dances.","Ao retornar de uma visita à Etiópia, um líder sufi recomendou que os fiéis no Iêmen usassem café durante cantos e danças rituais."],
+["Soon enough, people within the Ottoman Empire began roasting and grinding the beans to yield a darker, bolder beverage.","Em pouco tempo, as pessoas do Império Otomano começaram a torrar e moer os grãos para produzir uma bebida mais escura e forte."],
+["Many gathered in guesthouses and outside mosques to partake in coffee’s comforts.","Muitos se reuniam em pousadas e fora das mesquitas para saborear o conforto do café."],
+["But authorities grew concerned about whether coffee’s influence was innocent or intoxicating, and if Muslims should be allowed to drink it.","Mas as autoridades ficaram preocupadas se a influência do café era inocente ou inebriante e se os muçulmanos deveriam ter permissão para tomá-lo."],
+["Indeed, in 1511, a religious court in Mecca put coffee on trial.","De fato, em 1511, um tribunal religioso em Meca julgou o café."],
+["Scholars finally deemed it permissible, so coffeehouses sprang up in Damascus, Istanbul, and beyond, where clientele could sip coffee, smoke, and enjoy a variety of entertainment.","Os eruditos finalmente o consideraram permitido, então surgiram cafeterias em Damasco, Istambul e outros lugares, onde os clientes podiam saborear café, fumar e desfrutar de vários entretenimentos."],
+["By the late 1500s, people in Yemen were farming coffee and exporting it from the port of Al-Makha, which became known in other parts of the world as Mocha.","No final dos anos 1500, as pessoas no Iêmen cultivavam café e o exportavam pelo porto de Al-Makha, que ficou conhecido em outras partes do mundo como Moca."],
+["But coffee was eventually transported – or smuggled – into India, and soon took root in Java and beyond.","Mas o café acabou sendo transportado, ou contrabandeado, para a Índia e logo se enraizou em Java e além."],
+["Meanwhile, the Ottoman Empire introduced the stimulating substance to Europe. Central London’s first coffeehouses opened in the 1650s.","Enquanto isso, o Império Otomano apresentou a substância estimulante à Europa. As primeiras cafeterias do centro de Londres foram abertas na década de 1650."]
+]},
+{titulo:"Parte 3: O café chega à Europa",inicio:153,fim:211,frases:[
+["By 1663 there were more than 80. And despite King Charles II’s attempt to ban them in 1675, coffeehouses kept simmering as social and intellectual hotbeds.","Em 1663, havia mais de 80. E apesar da tentativa do rei Carlos II de bani-las em 1675, as cafeterias continuaram fervilhando como focos sociais e intelectuais."],
+["In 1679, for instance, patrons of Garraway’s coffeehouse had the pleasure of watching Robert Hooke, the scientist who coined the term “cell,” publicly dissect a porpoise.","Em 1679, por exemplo, os clientes da cafeteria Garraway tiveram o prazer de ver Robert Hooke, o cientista que criou o termo “célula”, dissecar publicamente uma toninha."],
+["In France, people began mixing coffee with milk and sugar.","Na França, as pessoas começaram a misturar café com leite e açúcar."],
+["And throughout the 1700s, Paris’ coffeehouses hosted Enlightenment figures like Diderot and Voltaire, who allegedly drank 50 cups of coffee a day.","E durante os anos 1700, as cafeterias de Paris acolheram figuras iluministas como Diderot e Voltaire, que supostamente bebiam 50 xícaras de café por dia."],
+["Granted, these were likely small servings of comparatively weak coffee – but still, impressive.","É verdade que provavelmente eram pequenas porções de um café comparativamente fraco, mas ainda assim, impressionante."],
+["Meanwhile, European empires began profiting off coffee-growing, establishing enslaved or exploited workforces in Asia, Latin America, and the Caribbean.","Enquanto isso, os impérios europeus começaram a lucrar com o cultivo do café, estabelecendo forças de trabalho escravizadas ou exploradas na Ásia, América Latina e Caribe."]
+]},
+{titulo:"Parte 4: Industrialização mundial",inicio:211,fim:271,frases:[
+["As cultivation boomed in Latin America, fueled by slavery, growers displaced Indigenous populations and burned forests to establish ever-expanding plantations.","Com o crescimento do cultivo na América Latina, impulsionado pela escravidão, os produtores deslocaram populações indígenas e queimaram florestas para estabelecer plantações em constante expansão."],
+["By 1906, Brazil was exporting over 80% of the world’s coffee.","Em 1906, o Brasil exportava mais de 80% do café mundial."],
+["That same year, the Milan World’s Fair showcased the first commercial espresso machine.","Nesse mesmo ano, a Feira Mundial de Milão apresentou a primeira máquina de café expresso comercial."],
+["And alongside the development of industrial roasting equipment came various coffee brands.","Junto com o desenvolvimento de equipamentos industriais de torrefação, surgiram várias marcas de café."],
+["By the mid-1950s, about 60% of US factories incorporated coffee breaks.","Em meados da década de 1950, cerca de 60% das fábricas dos EUA tinham pausas para o café."],
+["As African countries cut colonial ties, many ramped up coffee production.","À medida que os países africanos cortavam os laços coloniais, muitos aumentaram a produção de café."],
+["And coffee drinking also later made inroads in East Asia, especially as canned, pre-prepared beverages.","Mais tarde, o consumo de café também avançou no Leste Asiático, especialmente como bebidas enlatadas e prontas."],
+["In more recent decades, specialty coffees with an emphasis on quality beans and brewing methods grew popular and propelled farms in Central America and East Africa.","Nas décadas mais recentes, os cafés especiais, com ênfase em grãos de qualidade e métodos de preparo, se popularizaram e impulsionaram fazendas na América Central e na África Oriental."]
+]},
+{titulo:"Parte 5: Desafios e futuro",inicio:271,fim:335,frases:[
+["Yet coffee workers worldwide continued to endure inhumane conditions and insufficient compensation.","Ainda assim, trabalhadores do café em todo o mundo continuaram enfrentando condições desumanas e pagamento insuficiente."],
+["This motivated certification efforts for coffee production that met ethical standards, including minimum wage and sustainable farming.","Isso motivou esforços de certificação para uma produção de café que atendesse a padrões éticos, incluindo salário mínimo e agricultura sustentável."],
+["But issues still loom over the industry.","Mas os problemas ainda pairam sobre o setor."],
+["And because of climate change, the equatorial “Bean Belt” where coffee thrives is projected to shrink in upcoming decades.","E por causa das mudanças climáticas, o “Cinturão do Café” equatorial, onde o café prospera, deve encolher nas próximas décadas."],
+["It’s unclear exactly what this might look like.","Não está claro exatamente como isso vai ser."],
+["But scientists are investigating possibilities like resilient coffee hybrids that might help weather the unpredictable future –","Mas os cientistas estão investigando possibilidades, como híbridos de café resistentes, que podem ajudar a enfrentar o futuro imprevisível,"],
+["all to protect the beverage that’s become a cherished part of daily rituals worldwide.","tudo para proteger a bebida que se tornou uma parte querida dos rituais diários em todo o mundo."]
+]}
+];
+var v=0,i=0,mostrou=false,feito={};
+try{feito=JSON.parse(localStorage.getItem("feito"))||{};}catch(e){}
+function el(id){return document.getElementById(id);}
+function menu(){
+el("lista").innerHTML="";
+for(var k=0;k
