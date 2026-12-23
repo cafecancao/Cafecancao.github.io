@@ -1,0 +1,12 @@
+P.push({n:"Parte 2",a:65,z:153,f:[
+[65,"Coffee rode trade routes into the Middle East, and its widespread popularity began brewing in earnest in the 1450s.","O café percorreu rotas comerciais até o Oriente Médio e sua popularidade começou a crescer de verdade na década de 1450."],
+[73,"Upon returning from a visit to Ethiopia, a Sufi leader recommended that worshippers in Yemen use coffee during ritual chants and dances.","Ao voltar da Etiópia, um líder sufi recomendou que os fiéis no Iêmen usassem café durante cantos e danças rituais."],
+[83,"Soon enough, people within the Ottoman Empire began roasting and grinding the beans to yield a darker, bolder beverage.","Logo, as pessoas do Império Otomano começaram a torrar e moer os grãos para fazer uma bebida mais escura e forte."],
+[91,"Many gathered in guesthouses and outside mosques to partake in coffee’s comforts.","Muitos se reuniam em pousadas e fora das mesquitas para saborear o conforto do café."],
+[97,"But authorities grew concerned about whether coffee’s influence was innocent or intoxicating, and if Muslims should be allowed to drink it.","Mas as autoridades se preocuparam se o café era inocente ou inebriante e se os muçulmanos poderiam tomá-lo."],
+[105,"Indeed, in 1511, a religious court in Mecca put coffee on trial.","De fato, em 1511, um tribunal religioso em Meca julgou o café."],
+[111,"Scholars finally deemed it permissible, so coffeehouses sprang up in Damascus, Istanbul, and beyond, where clientele could sip coffee, smoke, and enjoy a variety of entertainment.","Os eruditos o consideraram permitido, e surgiram cafeterias em Damasco, Istambul e outros lugares, onde os clientes tomavam café, fumavam e se divertiam."],
+[124,"By the late 1500s, people in Yemen were farming coffee and exporting it from the port of Al-Makha, which became known in other parts of the world as Mocha.","No fim dos anos 1500, o Iêmen cultivava café e o exportava pelo porto de Al-Makha, conhecido no mundo como Moca."],
+[136,"But coffee was eventually transported – or smuggled – into India, and soon took root in Java and beyond.","Mas o café acabou levado, ou contrabandeado, para a Índia e logo se enraizou em Java e além."],
+[144,"Meanwhile, the Ottoman Empire introduced the stimulating substance to Europe. Central London’s first coffeehouses opened in the 1650s.","Enquanto isso, o Império Otomano apresentou a substância à Europa. As primeiras cafeterias de Londres abriram na década de 1650."]
+]});
