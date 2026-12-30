@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>História do café</title>
+<title>Curso de Inglês</title>
 <style>
 body{font-family:Arial;margin:10px;text-align:center}
 #f{width:100%;height:210px}
@@ -13,7 +13,7 @@ button.w{width:auto;margin:4px}
 #t div.on{background:#ffe566}
 .carta{border:2px solid #1f6feb;border-radius:12px;padding:20px 12px;margin:8px 0;min-height:140px}
 </style>
-<h3>A história do café<br><small>Por José Jovelino</small></h3>
+<h3>Curso de Inglês<br><small>Por José Jovelino</small></h3>
 <select id="s" onchange="abrir()"></select>
 <div id="f"></div>
 <button class="meio" onclick="aba(1)">Transcrição</button><button class="meio" onclick="aba(0)">Memorizar</button><button class="meio" onclick="aba(2)">Flashcards</button>
@@ -26,10 +26,16 @@ button.w{width:auto;margin:4px}
 <script src="p3.js"></script>
 <script src="p4.js"></script>
 <script src="p5.js"></script>
+<script src="p6.js"></script>
+<script src="p7.js"></script>
+<script src="p8.js"></script>
 <script>
-var ID="xQ156y4TtJs",v=0,i=0,q,player,pronto=false,ultima=-1;
+var ID="xQ156y4TtJs",v=0,i=0,q,player,pronto=false,ultima=-1,toque=0;
 function el(x){return document.getElementById(x);}
+function vid(){return P[v].id||ID;}
 P.forEach(function(p,k){el("s").add(new Option(p.n,k));});
+el("t").addEventListener("touchstart",function(){toque=Date.now();});
+el("t").addEventListener("touchmove",function(){toque=Date.now();});
 function aba(n){el("t").hidden=n!=1;el("m").hidden=n!=0;el("c").hidden=n!=2;}
 function abrir(){
 v=Number(el("s").value);i=0;q=[];ultima=-1;var h="";
@@ -39,8 +45,8 @@ var w=x[1].split(" ");
 for(var j=0;j!=w.length;){var c=w.slice(j,j+6);j+=c.length;q.push([0,c.join(" ")]);q.push([1,c.join(" ")]);}
 q.push([2,x[1],x[2]]);
 });
-el("t").innerHTML=h;
-if(pronto)player.cueVideoById({videoId:ID,startSeconds:P[v].a,endSeconds:P[v].z});
+el("t").innerHTML=h;el("t").scrollTop=0;
+if(pronto)player.cueVideoById({videoId:vid(),startSeconds:P[v].a,endSeconds:P[v].z});
 ver();
 }
 function ver(){
@@ -65,17 +71,24 @@ el("d").appendChild(b);
 }
 function prox(){i++;ver();}
 function onYouTubeIframeAPIReady(){
-player=new YT.Player("f",{width:"100%",height:"210",videoId:ID,playerVars:{playsinline:1,rel:0,start:P[v].a,end:P[v].z},events:{onReady:function(){pronto=true;}}});
+player=new YT.Player("f",{width:"100%",height:"210",videoId:vid(),playerVars:{playsinline:1,rel:0,start:P[v].a,end:P[v].z},events:{onReady:function(){pronto=true;}}});
 }
 setInterval(function(){
 if(!pronto||player.getPlayerState()!=1)return;
 var t=player.getCurrentTime(),a=-1;
 P[v].f.forEach(function(x,k){if(t>=x[0])a=k;});
-if(a==ultima)return;
+if(a!=ultima){
 ultima=a;
 P[v].f.forEach(function(x,k){el("l"+k).className=k==a?"on":"";});
-if(a!=-1)el("t").scrollTop=el("l"+a).offsetTop-el("t").offsetTop;
+toqueRolar=true;
+}
+if(toqueRolar&&a!=-1&&Date.now()-toque>4000){
+var c=el("t"),l=el("l"+a);
+c.scrollTo({top:l.offsetTop-(c.clientHeight-l.offsetHeight)/2,behavior:"smooth"});
+toqueRolar=false;
+}
 },300);
+var toqueRolar=false;
 abrir();
 </script>
 <script src="flash.js"></script>
